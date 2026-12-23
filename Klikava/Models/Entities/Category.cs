@@ -1,6 +1,4 @@
-﻿using Microsoft.CodeAnalysis;
-
-namespace Klikava.Models.Entities
+﻿namespace Klikava.Models.Entities
 {
     public class Category
     {
