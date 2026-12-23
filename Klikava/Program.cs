@@ -12,17 +12,23 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(connectionString));
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
-builder.Services.AddDefaultIdentity<ApplicationUser>(options =>
+builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
 {
     options.SignIn.RequireConfirmedAccount = false;   // пока нет отправки писем
     options.Password.RequireNonAlphanumeric = false;  // чтобы подошли пароли Admin123, Seller123
     options.User.RequireUniqueEmail = true;
-    options.Lockout.MaxFailedAccessAttempts = 5;     
+    options.Lockout.MaxFailedAccessAttempts = 5;      
 })
-    .AddRoles<IdentityRole>()
-    .AddEntityFrameworkStores<ApplicationDbContext>();
+    .AddEntityFrameworkStores<ApplicationDbContext>()
+    .AddDefaultTokenProviders();                          // для восстановления пароля
 
-builder.Services.AddControllersWithViews();
+// Куда отправлять, если нужно войти или нет прав
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.LoginPath = "/Account/Login";
+    options.AccessDeniedPath = "/Account/AccessDenied";
+});
+
 
 // Репозитории и сервисы
 builder.Services.AddShopServices();      // 1-й разработчик
