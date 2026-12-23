@@ -44,6 +44,7 @@ namespace Klikava.Data
                 e.HasIndex(p => p.Sku).IsUnique();
 
                 e.Property(p => p.Price).HasPrecision(18, 2);
+                e.Property(p => p.OldPrice).HasPrecision(18, 2);
                 e.Property(p => p.Tags).HasMaxLength(500);
 
                 e.HasOne(p => p.Category)
