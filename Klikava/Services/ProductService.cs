@@ -1,6 +1,6 @@
-﻿using Klikava.InterfacesServices;
+﻿using Klikava.InterfacesRepositories;
+using Klikava.InterfacesServices;
 using Klikava.Models.Entities;
-using Klikava.Repositories.Catalog;
 using Klikava.ViewModels;
 
 namespace Klikava.Services
