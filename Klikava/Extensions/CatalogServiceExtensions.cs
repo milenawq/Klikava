@@ -1,6 +1,6 @@
-﻿using Klikava.InterfacesServices;
+﻿using Klikava.InterfacesRepositories;
+using Klikava.InterfacesServices;
 using Klikava.Repositories;
-using Klikava.Repositories.Catalog;
 using Klikava.Services;
 
 namespace Klikava.Extensions
