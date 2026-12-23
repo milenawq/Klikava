@@ -1,0 +1,13 @@
+﻿namespace Klikava.ViewModels
+{
+    public class ProductCardViewModel
+    {
+        public int Id { get; set; }
+        public string Name { get; set; } = "";
+        public string ImageUrl { get; set; } = "";
+        public decimal Price { get; set; }
+        public decimal? OldPrice { get; set; }
+        public int SoldCount { get; set; }
+        public double Rating { get; set; }
+    }
+}
