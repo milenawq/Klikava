@@ -1,6 +1,6 @@
 ﻿using Klikava.Data;
+using Klikava.InterfacesRepositories;
 using Klikava.Models.Entities;
-using Klikava.Repositories.Catalog;
 using Microsoft.EntityFrameworkCore;
 
 namespace Klikava.Repositories
