@@ -1,5 +1,4 @@
-﻿using Klikava.InterfacesRepsitories;
-using Klikava.Models.Entities;
+﻿using Klikava.Models.Entities;
 
 namespace Klikava.InterfacesRepositories
 {
