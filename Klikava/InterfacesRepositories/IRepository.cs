@@ -1,4 +1,4 @@
-﻿namespace Klikava.InterfacesRepsitories
+﻿namespace Klikava.InterfacesRepositories
 {
     public interface IRepository<T> where T : class
     {
