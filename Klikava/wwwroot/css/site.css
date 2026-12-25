@@ -1,38 +1,443 @@
-html {
-  font-size: 14px;
+/* Спільні стилі. */
+
+
+/* Кольори */
+:root {
+    /* Базові*/
+    --color-white: #FFFFFF; 
+    --color-light-gray: #ECECEC; 
+    --color-gray: #595858; 
+    --color-dark-gray: #2E2E2E; 
+    --color-green: #65E4A3; 
+
+    /* Додаткові */
+    --color-green-hover: #5ED397; /* See more при наведенні */
+    --color-green-light: #9BE7C0; /* SEARCH при наведенні */
+    --color-gray-light: #DEDEDE; /* фон блоку Top products */
+    --color-text-muted: #8E8E8E; /* дрібний текст: sold, дати */
+    --color-border: #D4D4D4; /* рамки, роздільники */
+    --color-star: #FFD942; /* зірка рейтингу */
+    --color-star-empty: #D9D9D9; /* порожня зірка */
+    --color-red: #FF3C3C; /* видалення */
+    --color-red-light: #FCE4E4; /* фон кнопки х */
+
+    /* Шрифт, скруглення, тінь */
+    --font-main: 'Montserrat', sans-serif;
+    --radius-small: 4px;
+    --radius: 8px;
+    --radius-large: 16px;
+    --radius-header: 32px; 
+    --radius-round: 999px; 
+    --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    --transition: 0.2s ease;
 }
 
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-.navbar-light .navbar-brand:focus-visible, .navbar-light .navbar-nav .nav-link:focus-visible {
-  outline: 2px solid #212529;
-  outline-offset: 2px;
-  border-radius: 2px;
-  box-shadow: none;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
-}
-
+/* Базові налаштування сторінки */
 body {
-  margin-bottom: 60px;
+    margin: 0;
+    font-family: var(--font-main);
+    color: var(--color-dark-gray);
+    background: var(--color-light-gray);
+    line-height: 1.4;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+h1, h2, h3, h4 {
+    font-weight: 500;
+    margin: 0 0 0.5em;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+h1 {
+    font-size: 32px;
+}
+
+h2 {
+    font-size: 24px;
+}
+
+h3 {
+    font-size: 18px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: color var(--transition);
+}
+
+    a:hover {
+        color: var(--color-green);
+    }
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* Ширина контенту */
+.page-container {
+    width: 100%;
+    max-width: 1720px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+/* Текст */
+.text-small-gray {
+    color: var(--color-text-muted);
+    font-size: 12px;
+}
+
+.text-gray {
+    color: var(--color-gray);
+}
+
+.text-green {
+    color: var(--color-green);
+}
+
+.price-old {
+    text-decoration: line-through;
+    color: var(--color-text-muted);
+}
+
+
+/* Кнопки */
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 24px;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    font: 500 14px var(--font-main);
+    cursor: pointer;
+    transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+
+/* Темна: Add New, Trash Selected, Place order, Log in */
+.button-dark {
+    background: var(--color-dark-gray);
+    color: var(--color-white);
+}
+
+    .button-dark:hover {
+        background: var(--color-gray);
+        color: var(--color-white);
+    }
+
+/* Зелена: See more, Checkout, ADD TO BAG */
+.button-green {
+    background: var(--color-green);
+    color: var(--color-dark-gray);
+    border-radius: var(--radius-round);
+}
+
+    .button-green:hover {
+        background: var(--color-green-hover);
+        color: var(--color-dark-gray);
+    }
+
+/* Світла з рамкою: Track, Leave a review, Buy this again */
+.button-light {
+    background: var(--color-white);
+    border-color: var(--color-border);
+    color: var(--color-text-muted);
+}
+
+    .button-light:hover {
+        border-color: var(--color-dark-gray);
+        color: var(--color-dark-gray);
+    }
+
+/* Червона: Delete Account Permanently */
+.button-red {
+    background: var(--color-red);
+    color: var(--color-white);
+}
+
+    .button-red:hover {
+        opacity: 0.9;
+        color: var(--color-white);
+    }
+
+/* Кнопки-іконки олівця та хрестика */
+.button-icon {
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: var(--radius-small);
+    background: var(--color-light-gray);
+    color: var(--color-dark-gray);
+    cursor: pointer;
+}
+
+.button-icon-delete {
+    background: var(--color-red-light);
+    color: var(--color-red);
+}
+
+/* Кнопка-посилання (Logout) */
+.button-link {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+
+/* Форми */
+.form-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.form-field {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    background: var(--color-light-gray);
+    font: 14px var(--font-main);
+    color: var(--color-dark-gray);
+    transition: border-color var(--transition);
+}
+
+    .form-field:focus {
+        outline: none;
+        border-color: var(--color-green);
+    }
+
+    .form-field::placeholder {
+        color: var(--color-text-muted);
+    }
+
+/* Поле SEARCH у шапці */
+.search-field {
+    background: var(--color-green);
+    border-radius: var(--radius-round);
+    transition: background var(--transition);
+}
+
+    .search-field:hover {
+        background: var(--color-green-light);
+    }
+
+/* Повідомлення валідації (ASP.NET) */
+.field-validation-error,
+.validation-summary-errors {
+    color: var(--color-red);
+    font-size: 12px;
+}
+
+.input-validation-error {
+    border-color: var(--color-red);
+}
+
+
+/* Блоки */
+
+/* Білий блок: кабінет покупця, кошик, форми панелі */
+.white-block {
+    background: var(--color-white);
+    border-radius: var(--radius-large);
+    padding: 24px;
+}
+
+/* Темний блок: шапка, банер, підвал */
+.dark-block {
+    background: var(--color-dark-gray);
+    color: var(--color-white);
+}
+
+
+/* Таблиці (панель продавця й адміна) */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+    .data-table th {
+        text-align: left;
+        font-weight: 500;
+        padding: 12px 8px;
+        border-bottom: 2px solid var(--color-dark-gray);
+    }
+
+    .data-table td {
+        padding: 12px 8px;
+        border-bottom: 1px solid var(--color-border);
+        vertical-align: middle;
+    }
+
+    .data-table tr:hover td {
+        background: var(--color-light-gray);
+    }
+
+
+/* Статуси замовлень і товарів */
+
+.order-status {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: var(--radius-round);
+    font-size: 12px;
+    background: var(--color-light-gray);
+}
+
+.order-status-processing {
+    background: #FFF4D6;
+}
+
+.order-status-sent {
+    background: #DDEBFF;
+}
+
+.order-status-delivered {
+    background: #DDF7E9;
+}
+
+.order-status-return {
+    background: var(--color-red-light);
+}
+
+.order-status-draft {
+    color: var(--color-text-muted);
+}
+
+.order-status-published {
+    background: #DDF7E9;
+}
+
+
+/* Вкладки */
+
+/* Категорії: All / Home and comfort / Kitchen ... */
+.category-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+    .category-tabs a {
+        padding: 2px 12px;
+        border-radius: var(--radius-round);
+    }
+
+        .category-tabs a.active {
+            background: var(--color-green);
+            color: var(--color-dark-gray);
+        }
+
+/* Замовлення: Orders / Processing / Sent / Delivered / Return */
+.order-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+}
+
+    .order-tabs a {
+        color: var(--color-text-muted);
+        font-size: 20px;
+    }
+
+        .order-tabs a.active,
+        .order-tabs a:hover {
+            color: var(--color-dark-gray);
+            text-decoration: underline;
+        }
+
+
+/* Картинка товару */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.product-card {
+    background: var(--color-white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.product-card-image {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.product-card-body {
+    padding: 10px 12px;
+}
+
+.product-card-name {
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.product-card-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.product-card-price {
+    font-weight: 600;
+}
+
+/* Зірки рейтингу */
+.stars {
+    color: var(--color-star-empty);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+    .stars .star-on {
+        color: var(--color-star);
+    }
+
+/* Зелений кружок з ціною */
+.price-circle {
+    background: var(--color-green);
+    color: var(--color-dark-gray);
+    font-weight: 600;
+    border-radius: var(--radius-round);
+    padding: 4px 10px;
+}
+
+
+/* Адаптивність */
+@media (max-width: 1200px) {
+    .products-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 24px;
+    }
+
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .order-tabs {
+        gap: 16px;
+    }
+
+        .order-tabs a {
+            font-size: 16px;
+        }
 }
