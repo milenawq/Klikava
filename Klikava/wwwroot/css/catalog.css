@@ -1,0 +1,82 @@
+﻿/* Стили каталога, товара, меню «глобус».
+
+
+/* Меню «глобус»: язык и валюта */
+
+.lang-menu {
+    position: relative;
+}
+
+/* Иконка глобуса  */
+.lang-menu-button {
+    list-style: none; 
+    cursor: pointer;
+    font-size: 24px;
+    line-height: 1;
+    color: var(--color-white);
+    transition: color var(--transition);
+}
+
+    .lang-menu-button::-webkit-details-marker {
+        display: none;
+    }
+
+    .lang-menu-button:hover {
+        color: var(--color-green);
+    }
+
+/* Выпадающая панель */
+.lang-menu-panel {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    z-index: 100;
+    width: 266px;
+    padding: 16px;
+    background: var(--color-white);
+    color: var(--color-dark-gray);
+    border-radius: var(--radius-large);
+    box-shadow: var(--shadow);
+}
+
+/* Заголовки Language / Currency */
+.lang-menu-title {
+    margin: 0 0 8px;
+    text-align: center;
+    font-size: 16px;
+}
+
+    .lang-menu-title:not(:first-child) {
+        margin-top: 16px;
+    }
+
+/* Пункт меню: флаг + название */
+.lang-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    margin-bottom: 4px;
+    padding: 8px 16px;
+    background: var(--color-white);
+    color: var(--color-dark-gray);
+    border: 1px solid var(--color-light-gray);
+    border-radius: var(--radius);
+    font: inherit;
+    font-size: 16px;
+    text-align: left;
+    cursor: pointer;
+    transition: background var(--transition);
+}
+
+    .lang-menu-item:hover,
+    .lang-menu-item-active {
+        background: var(--color-light-gray);
+    }
+
+/* Закругленный флаг */
+.lang-menu-flag {
+    width: 20px;
+    height: 20px;
+    border-radius: var(--radius-round);
+}
