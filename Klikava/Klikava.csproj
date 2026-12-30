@@ -20,7 +20,6 @@
 
 	<ItemGroup>
 	  <Folder Include="wwwroot\products\" />
-	  <Folder Include="ViewComponents\" />
 	</ItemGroup>
 
 </Project>
