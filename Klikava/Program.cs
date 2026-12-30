@@ -29,6 +29,9 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.AccessDeniedPath = "/Account/AccessDenied";
 });
 
+builder.Services.AddControllersWithViews()
+    .AddViewLocalization();  // переводы текстов в представлениях (.resx)
+
 builder.Services.AddControllersWithViews();
 
 // Репозитории и сервисы
