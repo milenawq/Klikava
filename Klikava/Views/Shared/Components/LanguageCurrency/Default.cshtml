@@ -1,0 +1,43 @@
+﻿@model LanguageCurrencyViewModel
+
+@* Меню «глобус» *@
+
+<details class="lang-menu">
+    <summary class="lang-menu-button" title="Language / Currency">
+        <i class="bi bi-globe"></i>
+    </summary>
+
+    <div class="lang-menu-panel">
+
+        <p class="lang-menu-title">Language</p>
+        <form asp-controller="Settings" asp-action="SetLanguage" method="post">
+            <input type="hidden" name="returnUrl" value="@Model.ReturnUrl" />
+
+            @foreach (var language in Model.Languages)
+            {
+                var activeClass = language.Code == Model.CurrentLanguage ? "lang-menu-item-active" : "";
+
+                <button type="submit" name="code" value="@language.Code" class="lang-menu-item @activeClass">
+                    <img src="@language.FlagUrl" alt="" class="lang-menu-flag" />
+                    @language.Name
+                </button>
+            }
+        </form>
+
+        <p class="lang-menu-title">Currency</p>
+        <form asp-controller="Settings" asp-action="SetCurrency" method="post">
+            <input type="hidden" name="returnUrl" value="@Model.ReturnUrl" />
+
+            @foreach (var currency in Model.Currencies)
+            {
+                var activeClass = currency.Code == Model.CurrentCurrency ? "lang-menu-item-active" : "";
+
+                <button type="submit" name="code" value="@currency.Code" class="lang-menu-item @activeClass">
+                    <img src="@currency.FlagUrl" alt="" class="lang-menu-flag" />
+                    @currency.Name
+                </button>
+            }
+        </form>
+
+    </div>
+</details>
