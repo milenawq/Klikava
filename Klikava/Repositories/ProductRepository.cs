@@ -51,6 +51,8 @@ namespace Klikava.Repositories
             }
         }
 
+        // Дополненные методы для получения опубликованных товаров, топовых товаров и т.д.
+
         public async Task<List<Product>> GetPublishedAsync()
         {
             return await _db.Products
@@ -59,12 +61,46 @@ namespace Klikava.Repositories
                 .ToListAsync();
         }
 
-        public async Task<List<Product>> GetTopAsync(int count)
+        public async Task<List<Product>> GetTopAsync(int count, int? categoryId = null)
+        {
+            var query = _db.Products
+                .Where(p => p.Status == ProductStatus.Published);
+
+            if (categoryId != null)
+            {
+                query = query.Where(p => p.CategoryId == categoryId || p.Category.ParentCategoryId == categoryId);
+            }
+
+            return await query
+                .OrderByDescending(p => p.SoldCount)
+                .Take(count)
+                .ToListAsync();
+        }
+
+        public async Task<List<Product>> GetDiscountedAsync(int count)
+        {
+            return await _db.Products
+                .Where(p => p.Status == ProductStatus.Published && p.OldPrice != null && p.OldPrice > p.Price)
+                .OrderByDescending(p => p.OldPrice - p.Price)
+                .Take(count)
+                .ToListAsync();
+        }
+
+        public async Task<List<Product>> GetPublishedPageAsync(int skip, int take)
         {
             return await _db.Products
                 .Where(p => p.Status == ProductStatus.Published)
-                .OrderByDescending(p => p.SoldCount)
-                .Take(count)
+                .OrderByDescending(p => p.CreatedAt)
+                .ThenBy(p => p.Id)
+                .Skip(skip)
+                .Take(take)
+                .ToListAsync();
+        }
+
+        public async Task<List<Product>> GetPublishedByIdsAsync(List<int> ids)
+        {
+            return await _db.Products
+                .Where(p => p.Status == ProductStatus.Published && ids.Contains(p.Id))
                 .ToListAsync();
         }
 
