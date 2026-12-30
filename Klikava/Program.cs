@@ -55,6 +55,8 @@ else
 app.UseHttpsRedirection();
 app.UseRouting();
 
+app.UseLanguages(); // подключение языков
+
 app.UseAuthentication();  
 app.UseAuthorization();    
 
