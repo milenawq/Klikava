@@ -13,6 +13,7 @@ namespace Klikava.Data
 
         public DbSet<Product> Products { get; set; }
         public DbSet<Category> Categories { get; set; }
+        public DbSet<Currency> Currencies { get; set; }
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
@@ -56,6 +57,13 @@ namespace Klikava.Data
                  .WithMany(u => u.Products)
                  .HasForeignKey(p => p.SellerId)
                  .OnDelete(DeleteBehavior.SetNull);
+            });
+
+            builder.Entity<Currency>(e =>
+            {
+                e.Property(c => c.Code).HasMaxLength(3).IsRequired();
+                e.HasIndex(c => c.Code).IsUnique();
+                e.Property(c => c.Rate).HasPrecision(18, 4);
             });
         }
     }
