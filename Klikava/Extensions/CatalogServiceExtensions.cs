@@ -10,11 +10,20 @@ namespace Klikava.Extensions
     {
         public static IServiceCollection AddCatalogServices(this IServiceCollection services)
         {
+            services.AddMemoryCache();         
+            services.AddHttpClient();          
+            services.AddHttpContextAccessor();
+            services.AddLocalization(options => options.ResourcesPath = "Resources"); // папка для .resx
+
             // Репозитории
             services.AddScoped<IProductRepository, ProductRepository>();
+            services.AddScoped<ICategoryRepository, CategoryRepository>();
+            services.AddScoped<ICurrencyRepository, CurrencyRepository>();
 
             // Сервисы
             services.AddScoped<IProductService, ProductService>();
+            services.AddScoped<ICategoryService, CategoryService>();
+            services.AddScoped<ICurrencyService, CurrencyService>();
 
             return services;
         }
