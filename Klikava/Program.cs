@@ -32,8 +32,6 @@ builder.Services.ConfigureApplicationCookie(options =>
 builder.Services.AddControllersWithViews()
     .AddViewLocalization();  // переводы текстов в представлениях (.resx)
 
-builder.Services.AddControllersWithViews();
-
 // Репозитории и сервисы
 builder.Services.AddShopServices();      // 1-й разработчик
 builder.Services.AddCatalogServices();   // 2-й разработчик
