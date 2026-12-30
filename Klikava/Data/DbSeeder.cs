@@ -53,6 +53,8 @@ namespace Klikava.Data
                 );
                 await db.SaveChangesAsync();
             }
+
+            await ProductSeeder.SeedAsync(db, userManager);
         }
     }
 
